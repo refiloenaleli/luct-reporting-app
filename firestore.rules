@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function currentUser() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function hasRole(role) {
+      return signedIn() && currentUser().data.role == role;
+    }
+
+    match /users/{userId} {
+      allow read, create, update: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /courseAssignments/{entryId} {
+      allow read: if signedIn();
+      allow create, update, delete: if hasRole('pl');
+    }
+
+    match /reports/{reportId} {
+      allow read: if signedIn();
+      allow create: if hasRole('lecturer') && request.resource.data.createdBy == request.auth.uid;
+      allow update: if (hasRole('lecturer') && resource.data.createdBy == request.auth.uid) || hasRole('prl');
+      allow delete: if hasRole('lecturer') && resource.data.createdBy == request.auth.uid;
+    }
+
+    match /ratings/{entryId} {
+      allow read: if signedIn();
+      allow create: if hasRole('student') && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if hasRole('student') && resource.data.createdBy == request.auth.uid;
+    }
+
+    match /cloudMessages/{entryId} {
+      allow read: if signedIn();
+      allow create: if (hasRole('prl') || hasRole('pl')) && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if (hasRole('prl') || hasRole('pl')) && resource.data.createdBy == request.auth.uid;
+    }
+  }
+}
