@@ -78,11 +78,8 @@ export default function ModuleHubScreen({ navigation }) {
       ]}
       showsVerticalScrollIndicator={false}
     >
-      <BrandHeader subtitle="Everything available to your account, all in one place." />
+      <BrandHeader />
       <Text style={commonStyles.title}>My Tools</Text>
-      <Text style={commonStyles.subtitle}>
-        Open the sections available in your account.
-      </Text>
 
       {isLoading ? (
         <Card style={commonStyles.emptyCard}>
@@ -108,7 +105,6 @@ export default function ModuleHubScreen({ navigation }) {
                   </View>
                   <View style={styles.moduleCopy}>
                     <Text style={styles.moduleTitle}>{moduleDefinition.title}</Text>
-                    <Text style={styles.moduleDescription}>{moduleDefinition.description}</Text>
                   </View>
                 </View>
 
@@ -176,12 +172,6 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: 17,
     fontWeight: '700',
-  },
-  moduleDescription: {
-    color: colors.mutedText,
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 4,
   },
   moduleCount: {
     color: colors.accent,

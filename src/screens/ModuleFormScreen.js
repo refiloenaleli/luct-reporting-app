@@ -50,14 +50,6 @@ export default function ModuleFormScreen({ navigation, route }) {
     [isEditing, moduleDefinition.singularTitle]
   );
 
-  const subtitle = useMemo(
-    () =>
-      isEditing
-        ? `Make any changes below and save when you are ready.`
-        : `Fill in the details below to continue.`,
-    [isEditing, moduleDefinition.singularTitle]
-  );
-
   useEffect(() => {
     if (moduleId !== 'lecturerReports') {
       return undefined;
@@ -150,7 +142,6 @@ export default function ModuleFormScreen({ navigation, route }) {
         showsVerticalScrollIndicator={false}
       >
         <Text style={commonStyles.title}>{title}</Text>
-        <Text style={commonStyles.subtitle}>{subtitle}</Text>
 
         {!isEditing && !canCreate ? (
           <Card style={styles.formCard}>

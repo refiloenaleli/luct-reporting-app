@@ -113,9 +113,6 @@ export default function AuthScreen() {
           <View style={styles.heroCopy}>
             <Text style={styles.heroTag}>LIMKOKWING</Text>
             <Text style={commonStyles.title}>Academic Hub</Text>
-            <Text style={commonStyles.subtitle}>
-              Keep up with classes, reports, updates, and feedback in one simple place.
-            </Text>
           </View>
         </View>
 

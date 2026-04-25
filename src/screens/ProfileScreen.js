@@ -42,9 +42,8 @@ export default function ProfileScreen() {
       ]}
       showsVerticalScrollIndicator={false}
     >
-      <BrandHeader subtitle="Manage your details and keep track of what is available to you." />
+      <BrandHeader />
       <Text style={commonStyles.title}>My Account</Text>
-      <Text style={commonStyles.subtitle}>Your details and the tools available to you.</Text>
 
       <Card style={styles.profileCard}>
         <View style={styles.detailRow}>
@@ -66,7 +65,6 @@ export default function ProfileScreen() {
         {accessibleModules.map((moduleDefinition) => (
           <View key={moduleDefinition.id} style={styles.moduleRow}>
             <Text style={styles.moduleName}>{moduleDefinition.title}</Text>
-            <Text style={styles.moduleHint}>{moduleDefinition.description}</Text>
           </View>
         ))}
       </Card>
@@ -116,11 +114,5 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: 14,
     fontWeight: '600',
-  },
-  moduleHint: {
-    color: colors.mutedText,
-    fontSize: 13,
-    lineHeight: 19,
-    marginTop: 4,
   },
 });

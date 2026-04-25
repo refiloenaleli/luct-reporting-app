@@ -11,3 +11,7 @@ npm-debug.*
 web-build/
 .env
 .env.local
+expo-server.log
+expo-server-error.log
+expo-server-port.txt
+expo-server.pid

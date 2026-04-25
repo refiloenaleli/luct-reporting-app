@@ -123,11 +123,10 @@ export default function ModuleListScreen({ navigation, route, moduleId: fixedMod
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
     >
-      <BrandHeader subtitle="Stay organised and keep your work up to date." />
+      <BrandHeader />
       <View style={styles.headerRow}>
         <View style={styles.headerCopy}>
           <Text style={commonStyles.title}>{titleOverride || moduleDefinition.title}</Text>
-          <Text style={commonStyles.subtitle}>{moduleDefinition.description}</Text>
         </View>
         <View style={styles.headerActions}>
           <CustomButton
