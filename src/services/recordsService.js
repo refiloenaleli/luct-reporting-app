@@ -13,7 +13,7 @@ import {
   where,
 } from 'firebase/firestore';
 import { db } from './firebase';
-import { getModuleDefinition, getModulesForRole } from './moduleConfig';
+import { getModuleDefinition, getModulesForRole } from './sectionDefinitions';
 import { ROLE_LABELS } from './userService';
 
 export { getModuleDefinition };

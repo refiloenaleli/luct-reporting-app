@@ -11,11 +11,11 @@ import {
   filterEntriesForContext,
   getRoleWorkspaceModules,
   subscribeToModuleEntries,
-} from '../services/moduleService';
+} from '../services/recordsService';
 import commonStyles from '../styles/commonStyles';
 import { colors, spacing } from '../styles/theme';
 
-export default function ModuleHubScreen({ navigation }) {
+export default function ToolsScreen({ navigation }) {
   const insets = useSafeAreaInsets();
   const { user, userProfile } = useAuth();
   const [moduleCounts, setModuleCounts] = useState({});
@@ -118,7 +118,7 @@ export default function ModuleHubScreen({ navigation }) {
                     variant="secondary"
                     style={styles.actionButton}
                     onPress={() =>
-                      navigation.navigate('ModuleRecords', {
+                      navigation.navigate('Records', {
                         moduleId: moduleDefinition.id,
                         title: moduleDefinition.title,
                       })
@@ -129,7 +129,7 @@ export default function ModuleHubScreen({ navigation }) {
                       title={moduleDefinition.createButtonLabel || 'New'}
                       style={styles.actionButton}
                       onPress={() =>
-                        navigation.navigate('ModuleForm', {
+                        navigation.navigate('RecordForm', {
                           moduleId: moduleDefinition.id,
                         })
                       }

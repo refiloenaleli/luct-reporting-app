@@ -8,11 +8,11 @@ import { useAuth } from '../hooks/useAuth';
 import AuthScreen from '../screens/AuthScreen';
 import HomeScreen from '../screens/HomeScreen';
 import MessagesScreen from '../screens/MessagesScreen';
-import ModuleFormScreen from '../screens/ModuleFormScreen';
-import ModuleHubScreen from '../screens/ModuleHubScreen';
-import ModuleListScreen from '../screens/ModuleListScreen';
+import RecordFormScreen from '../screens/RecordFormScreen';
+import ToolsScreen from '../screens/ToolsScreen';
+import RecordsScreen from '../screens/RecordsScreen';
 import ProfileScreen from '../screens/ProfileScreen';
-import { getModuleDefinition } from '../services/moduleService';
+import { getModuleDefinition } from '../services/recordsService';
 import { colors, navigationTheme } from '../styles/theme';
 
 const Stack = createNativeStackNavigator();
@@ -48,7 +48,7 @@ function MainTabs() {
       })}
     >
       <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Workspace" component={ModuleHubScreen} options={{ title: 'Tools' }} />
+      <Tab.Screen name="Workspace" component={ToolsScreen} options={{ title: 'Tools' }} />
       <Tab.Screen name="Messages" component={MessagesScreen} />
       <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: 'Account' }} />
     </Tab.Navigator>
@@ -80,15 +80,15 @@ export default function AppNavigator() {
               options={{ headerShown: false }}
             />
             <Stack.Screen
-              name="ModuleRecords"
-              component={ModuleListScreen}
+              name="Records"
+              component={RecordsScreen}
               options={({ route }) => ({
                 title: route.params?.title || 'Details',
               })}
             />
             <Stack.Screen
-              name="ModuleForm"
-              component={ModuleFormScreen}
+              name="RecordForm"
+              component={RecordFormScreen}
               options={({ route }) => ({
                 title: `${
                   route.params?.entry ? 'Edit' : 'New'

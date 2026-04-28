@@ -13,7 +13,7 @@ import {
   getModuleSummary,
   getRoleWorkspaceModules,
   subscribeToModuleEntries,
-} from '../services/moduleService';
+} from '../services/recordsService';
 import { ROLE_LABELS } from '../services/userService';
 import commonStyles from '../styles/commonStyles';
 import { colors, spacing } from '../styles/theme';
@@ -175,7 +175,7 @@ export default function HomeScreen({ navigation }) {
               title={primaryCreateModule.createButtonLabel || 'Create'}
               variant="secondary"
               onPress={() =>
-                navigation.navigate('ModuleForm', {
+                navigation.navigate('RecordForm', {
                   moduleId: primaryCreateModule.id,
                 })
               }
@@ -216,7 +216,7 @@ export default function HomeScreen({ navigation }) {
               title="Open"
               variant="secondary"
               onPress={() =>
-                navigation.navigate('ModuleRecords', {
+                navigation.navigate('Records', {
                   moduleId: moduleDefinition.id,
                   title: moduleDefinition.title,
                 })

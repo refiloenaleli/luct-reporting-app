@@ -1,6 +1,6 @@
 import { Alert, Platform } from 'react-native';
 import * as FileSystem from 'expo-file-system';
-import { getAudienceLabel, getModuleDefinition } from './moduleService';
+import { getAudienceLabel, getModuleDefinition } from './recordsService';
 
 function escapeXml(value) {
   return String(value ?? '')

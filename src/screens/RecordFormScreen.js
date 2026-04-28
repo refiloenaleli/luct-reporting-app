@@ -17,11 +17,11 @@ import {
   mapEntryToFormData,
   updateModuleEntry,
   validateModuleData,
-} from '../services/moduleService';
+} from '../services/recordsService';
 import commonStyles from '../styles/commonStyles';
 import { colors, spacing } from '../styles/theme';
 
-export default function ModuleFormScreen({ navigation, route }) {
+export default function RecordFormScreen({ navigation, route }) {
   const insets = useSafeAreaInsets();
   const { user, userProfile } = useAuth();
   const { moduleId, entry } = route.params;

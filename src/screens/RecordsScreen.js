@@ -19,11 +19,11 @@ import {
   getModuleSummary,
   searchModuleEntries,
   subscribeToModuleEntries,
-} from '../services/moduleService';
+} from '../services/recordsService';
 import commonStyles from '../styles/commonStyles';
 import { colors, spacing } from '../styles/theme';
 
-export default function ModuleListScreen({ navigation, route, moduleId: fixedModuleId, titleOverride }) {
+export default function RecordsScreen({ navigation, route, moduleId: fixedModuleId, titleOverride }) {
   const insets = useSafeAreaInsets();
   const { user, userProfile } = useAuth();
   const moduleId = fixedModuleId || route.params?.moduleId;
@@ -141,7 +141,7 @@ export default function ModuleListScreen({ navigation, route, moduleId: fixedMod
             <CustomButton
               title={moduleDefinition.createButtonLabel || 'New'}
               onPress={() =>
-                navigation.navigate('ModuleForm', {
+                navigation.navigate('RecordForm', {
                   moduleId,
                 })
               }
@@ -214,7 +214,7 @@ export default function ModuleListScreen({ navigation, route, moduleId: fixedMod
                       variant="secondary"
                       style={styles.actionButton}
                       onPress={() =>
-                        navigation.navigate('ModuleForm', {
+                        navigation.navigate('RecordForm', {
                           moduleId,
                           entry,
                         })

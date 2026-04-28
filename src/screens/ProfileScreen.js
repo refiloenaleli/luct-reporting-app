@@ -5,7 +5,7 @@ import BrandHeader from '../components/BrandHeader';
 import Card from '../components/Card';
 import CustomButton from '../components/CustomButton';
 import { useAuth } from '../hooks/useAuth';
-import { getRoleWorkspaceModules } from '../services/moduleService';
+import { getRoleWorkspaceModules } from '../services/recordsService';
 import { ROLE_LABELS } from '../services/userService';
 import commonStyles from '../styles/commonStyles';
 import { colors, spacing } from '../styles/theme';
