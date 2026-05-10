@@ -15,3 +15,6 @@ expo-server.log
 expo-server-error.log
 expo-server-port.txt
 expo-server.pid
+.npm-cache/
+backend/.npm-cache/
+backend/serviceAccountKey.json
